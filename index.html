@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jenie Ruth | Portfolio</title>
+<title>Jenie Ruth | Personal Portfolio</title>
 
 <style>
 * {
@@ -16,28 +16,40 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #0f172a;
-  color: white;
+  background: #0b1120;
+  color: #f1f5f9;
   line-height: 1.7;
 }
 
 header {
   background: #111827;
-  padding: 20px;
+  padding: 18px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #263449;
 }
 
-header h2 {
+.logo {
+  font-size: 25px;
+  font-weight: bold;
   color: #38bdf8;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 nav a {
   color: white;
   text-decoration: none;
-  margin: 8px;
+  font-size: 13px;
 }
 
 nav a:hover {
@@ -45,51 +57,112 @@ nav a:hover {
 }
 
 section {
-  padding: 65px 10%;
+  padding: 70px 9%;
 }
 
 .home {
+  min-height: 550px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   text-align: center;
-  padding-top: 100px;
-  padding-bottom: 100px;
+  background: linear-gradient(135deg,#10243e,#0b1120,#172554);
 }
 
 .home h1 {
-  font-size: 42px;
+  font-size: clamp(38px,7vw,65px);
+  margin: 15px 0;
+}
+
+.home h1 span {
   color: #38bdf8;
 }
 
-.home h3 {
-  margin: 15px;
-  font-size: 22px;
+.home h2 {
+  color: #38bdf8;
+  font-size: 23px;
 }
 
 .home p {
   color: #cbd5e1;
+  max-width: 650px;
+  margin: 20px auto;
 }
 
 .btn {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 12px 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  min-height: 52px;
+  margin: 10px 5px;
   background: #38bdf8;
-  color: #0f172a;
-  text-decoration: none;
-  border-radius: 25px;
+  color: #07111f !important;
+  border-radius: 30px;
+  text-decoration: none !important;
   font-weight: bold;
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: 0.3s;
+  border: 1px solid #38bdf8;
+  visibility: visible;
+  opacity: 1;
 }
 
-h2 {
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 20px #38bdf855;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #38bdf8 !important;
+}
+
+.section-title {
+  font-size: 30px;
   color: #38bdf8;
-  margin-bottom: 20px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #94a3b8;
+  margin-bottom: 25px;
 }
 
 .card {
-  background: #1e293b;
-  padding: 22px;
-  margin: 15px 0;
-  border-radius: 12px;
+  background: #172337;
   border: 1px solid #334155;
+  padding: 25px;
+  border-radius: 15px;
+  margin: 18px 0;
+  transition: 0.3s;
+  overflow-wrap: anywhere;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+}
+
+.card h3 {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.card p, .card li {
+  color: #cbd5e1;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
 }
 
 .skills {
@@ -99,17 +172,72 @@ h2 {
 }
 
 .skills span {
-  background: #1e293b;
-  padding: 10px 20px;
-  border-radius: 20px;
+  background: #243650;
+  color: #7dd3fc;
+  padding: 9px 16px;
+  border-radius: 25px;
+  font-size: 14px;
+}
+
+.project-number {
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.project-tech {
+  color: #38bdf8 !important;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.contact a:not(.btn) {
   color: #38bdf8;
+  text-decoration: none;
+}
+
+.contact a:not(.btn):hover {
+  text-decoration: underline;
+}
+
+.contact .btn {
+  margin-top: 15px;
 }
 
 footer {
-  text-align: center;
+  background: #070c16;
   padding: 25px;
-  background: #111827;
-  color: #cbd5e1;
+  text-align: center;
+  color: #94a3b8;
+  border-top: 1px solid #263449;
+}
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
+
+  .home {
+    min-height: 480px;
+  }
+
+  .section-title {
+    font-size: 27px;
+  }
 }
 </style>
 </head>
@@ -117,76 +245,400 @@ footer {
 <body>
 
 <header>
-  <h2>Jenie Ruth</h2>
+  <div class="logo">Jenie Ruth.</div>
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
+    <a href="#education">Education</a>
     <a href="#skills">Skills</a>
+    <a href="#internship">Internship</a>
     <a href="#projects">Projects</a>
+    <a href="#certifications">Certificates</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
+<!-- HOME -->
+
 <section class="home" id="home">
-  <h1>Hi, I'm Jenie Ruth!</h1>
-  <h3>B.Sc. Computer Science Student</h3>
-  <p>Aspiring Web Developer | Technology Enthusiast</p>
-  <a href="#about" class="btn">Explore My Portfolio</a>
+  <div>
+    <p>WELCOME TO MY PERSONAL PORTFOLIO</p>
+    <h1>Hi, I'm <span>Jenie Ruth</span></h1>
+    <h2>B.Sc. Computer Science Student</h2>
+
+    <p>
+      Aspiring Full Stack Web Developer | Programmer |
+      Technology Enthusiast
+    </p>
+
+    <p>
+      Passionate about programming, web development,
+      database management and creating user-friendly
+      digital experiences.
+    </p>
+
+    <a href="#projects" class="btn">View My Projects</a>
+    <a href="#contact" class="btn btn-outline">Contact Me</a>
+  </div>
 </section>
 
+<!-- ABOUT -->
+
 <section id="about">
-  <h2>About Me</h2>
+  <h2 class="section-title">About Me</h2>
+  <p class="subtitle">Know more about me</p>
+
   <div class="card">
     <p>
-      Hello! I'm Jenie Ruth, a B.Sc. Computer Science
-      student and aspiring web developer.
-      I am passionate about technology, learning
-      new skills, and creating websites.
-      Welcome to my personal portfolio!
+      Hello! I'm Jenie Ruth, a Bachelor of Science in
+      Computer Science student at Vels Institute of
+      Science, Technology & Advanced Studies (VISTAS),
+      Pallavaram, Chennai.
+    </p>
+    <br>
+    <p>
+      I have a strong foundation in programming,
+      web development and database management.
+      My technical knowledge includes Java, Python,
+      C, C++, R Programming, HTML, CSS, JavaScript,
+      React.js, Node.js, Express.js and MySQL.
+    </p>
+    <br>
+    <p>
+      I am interested in developing web applications,
+      learning modern technologies and solving
+      real-world problems through programming.
+      I enjoy working on academic projects and
+      improving my technical skills through practical
+      experience.
+    </p>
+    <br>
+    <p>
+      My career goal is to become a skilled software
+      developer and contribute to innovative projects
+      in the IT industry.
     </p>
   </div>
 </section>
 
-<section id="skills">
-  <h2>My Skills</h2>
-  <div class="skills">
-    <span>HTML</span>
-    <span>CSS</span>
-    <span>Java</span>
-    <span>JavaScript</span>
-    <span>Python</span>
-    <span>R Programming</span>
-    <span>Web Development</span>
-    <span>C</span>
-    <span>C++</span>
+<!-- CAREER OBJECTIVE -->
+
+<section id="objective">
+  <h2 class="section-title">Career Objective</h2>
+
+  <div class="card">
+    <p>
+      A dedicated and detail-oriented B.Sc. Computer
+      Science student with a strong foundation in
+      programming, web development and database
+      management. Seeking an entry-level software
+      development opportunity to apply technical
+      knowledge, teamwork, communication and
+      problem-solving skills while contributing to
+      organizational goals and growing professionally
+      in the IT industry.
+    </p>
   </div>
 </section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+  <h2 class="section-title">Education</h2>
+  <p class="subtitle">My academic qualifications</p>
+
+  <div class="card">
+    <h3>B.Sc. Computer Science (Pursuing)</h3>
+    <p><strong>Institution:</strong> Vels Institute of Science, Technology & Advanced Studies (VISTAS)</p>
+    <p><strong>Location:</strong> Pallavaram, Chennai</p>
+    <p><strong>Duration:</strong> 2024 – 2027</p>
+    <p><strong>CGPA:</strong> 8.54</p>
+  </div>
+</section>
+
+<!-- TECHNICAL SKILLS -->
+
+<section id="skills">
+  <h2 class="section-title">Technical Skills</h2>
+  <p class="subtitle">My technical knowledge and tools</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Programming Languages</h3>
+      <div class="skills">
+        <span>Java</span>
+        <span>Python</span>
+        <span>C</span>
+        <span>C++</span>
+        <span>R Programming</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Web Development</h3>
+      <div class="skills">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>React.js</span>
+        <span>Node.js</span>
+        <span>Express.js</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Database</h3>
+      <div class="skills">
+        <span>MySQL</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Tools & Cloud</h3>
+      <div class="skills">
+        <span>Git</span>
+        <span>GitHub</span>
+        <span>Postman</span>
+        <span>VS Code</span>
+        <span>MySQL Workbench</span>
+        <span>Microsoft Azure</span>
+        <span>AWS</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INTERNSHIP -->
+
+<section id="internship">
+  <h2 class="section-title">Internship Experience</h2>
+  <p class="subtitle">My practical industry experience</p>
+
+  <div class="card">
+    <h3>Full Stack Web Development Intern</h3>
+
+    <p><strong>Company:</strong> SBV Technology Pvt. Ltd.</p>
+    <p><strong>Duration:</strong> 01 June 2026 – 30 June 2026</p>
+
+    <br>
+    <h3>Responsibilities & Learning</h3>
+
+    <ul>
+      <li>Worked on web development tasks using HTML, CSS and JavaScript.</li>
+      <li>Gained hands-on exposure to React.js for frontend development.</li>
+      <li>Learned backend development concepts using Node.js and Express.js.</li>
+      <li>Worked with MySQL database concepts.</li>
+      <li>Supported application testing and debugging.</li>
+      <li>Gained practical experience in responsive interface development.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
 
 <section id="projects">
-  <h2>My Projects</h2>
+  <h2 class="section-title">Academic Projects</h2>
+  <p class="subtitle">My project work and technical learning</p>
+
   <div class="card">
-    <h3>Personal Portfolio Website</h3>
-    <p>A personal website to showcase my profile,
-    skills and projects.</p>
+    <p class="project-number">PROJECT 01</p>
+    <h3>Online Car Booking and Management System</h3>
+    <p><strong>Technologies:</strong> React.js, Node.js, Express.js, MySQL</p>
+
+    <br>
+    <p>
+      Developed a web-based car booking and management
+      system to provide users with a convenient platform
+      for viewing cars and managing booking information.
+    </p>
+
+    <br>
+    <h3>Project Details</h3>
+    <ul>
+      <li>Designed the frontend using React.js.</li>
+      <li>Created user-friendly pages for displaying car and booking information.</li>
+      <li>Used Node.js and Express.js for backend application functionality.</li>
+      <li>Connected application data with MySQL.</li>
+      <li>Worked on frontend and backend integration.</li>
+      <li>Focused on booking workflows and database validation.</li>
+    </ul>
+
+    <p class="project-tech">React.js | Node.js | Express.js | MySQL</p>
   </div>
+
   <div class="card">
-    <h3>More Projects Coming Soon</h3>
-    <p>I'm continuously learning and working
-    on new projects.</p>
+    <p class="project-number">PROJECT 02</p>
+    <h3>Bouquet Shopping Website – UI Project</h3>
+    <p><strong>Technologies:</strong> HTML, CSS, JavaScript</p>
+
+    <br>
+    <p>
+      Designed a shopping website interface for displaying
+      bouquet products with an attractive presentation
+      and user-friendly browsing layout.
+    </p>
+
+    <br>
+    <h3>Project Details</h3>
+    <ul>
+      <li>Created the website structure using HTML.</li>
+      <li>Designed the layout and appearance using CSS.</li>
+      <li>Used JavaScript for interface interactions.</li>
+      <li>Organized product information for easy browsing.</li>
+      <li>Focused on an attractive and user-friendly shopping interface.</li>
+    </ul>
+
+    <p class="project-tech">HTML | CSS | JavaScript</p>
+  </div>
+
+  <div class="card">
+    <p class="project-number">PROJECT 03</p>
+    <h3>Cybersecurity Analysis and Cryptography Lab</h3>
+    <p><strong>Domain:</strong> Cybersecurity and Cryptography</p>
+
+    <br>
+    <p>
+      Completed an academic project focused on
+      cybersecurity analysis and basic cryptography concepts.
+    </p>
+
+    <br>
+    <h3>Project Details</h3>
+    <ul>
+      <li>Explored fundamental cybersecurity concepts.</li>
+      <li>Studied basic cryptography techniques.</li>
+      <li>Analyzed security-related concepts through laboratory activities.</li>
+      <li>Developed an understanding of data security and information protection.</li>
+    </ul>
+
+    <p class="project-tech">Cybersecurity | Cryptography</p>
+  </div>
+
+  <div class="card">
+    <p class="project-number">PROJECT 04</p>
+    <h3>Medallion Storage Architecture – Formula 1 Lakehouse Pipeline</h3>
+    <p><strong>Domain:</strong> Data Engineering and Cloud Computing</p>
+
+    <br>
+    <p>
+      Worked on a Formula 1 Lakehouse data pipeline
+      using the Medallion Architecture approach to
+      organize and transform data.
+    </p>
+
+    <br>
+    <h3>Project Details</h3>
+    <ul>
+      <li>Implemented a data pipeline using Bronze, Silver and Gold layers.</li>
+      <li>Organized data into structured processing layers.</li>
+      <li>Worked on transforming data between layers.</li>
+      <li>Prepared transformed data for analytics.</li>
+      <li>Explored the Medallion Architecture concept in a data engineering workflow.</li>
+    </ul>
+
+    <p class="project-tech">
+      Medallion Architecture | Data Pipeline | Cloud Computing
+    </p>
   </div>
 </section>
+
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+  <h2 class="section-title">Certifications</h2>
+  <p class="subtitle">Courses and learning achievements</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Full Stack Web Development</h3>
+      <p>Knowledge of frontend and backend web development.</p>
+    </div>
+
+    <div class="card">
+      <h3>Cyber Security</h3>
+      <p>Fundamental knowledge of cybersecurity concepts.</p>
+    </div>
+
+    <div class="card">
+      <h3>Cloud Computing</h3>
+      <p>Learning cloud technology and computing concepts.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SOFT SKILLS -->
+
+<section id="softskills">
+  <h2 class="section-title">Soft Skills</h2>
+
+  <div class="skills">
+    <span>Quick Learner</span>
+    <span>Team Player</span>
+    <span>Adaptable</span>
+    <span>Problem Solving</span>
+    <span>Responsible</span>
+    <span>Communication</span>
+    <span>Time Management</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
 
 <section id="contact">
-  <h2>Contact Me</h2>
-  <div class="card">
-    <p>Interested in connecting with me?</p>
-    <p>Email: jenieruth09@gmail.com</p>
-    <p>GitHub: github.com/jenieruth09</p>
+  <h2 class="section-title">Contact Me</h2>
+  <p class="subtitle">Let's connect and explore opportunities</p>
+
+  <div class="card contact">
+    <h3>Jenie Ruth</h3>
+
+    <p><strong>Location:</strong> Chennai, Tamil Nadu</p>
+    <p><strong>Phone:</strong> 9042933385</p>
+
+    <p>
+      <strong>Email:</strong>
+      <a href="mailto:jenieruth09@gmail.com">
+        jenieruth09@gmail.com
+      </a>
+    </p>
+
+    <p>
+      <strong>GitHub:</strong>
+      <a href="https://github.com/jenieruth09"
+         target="_blank" rel="noopener noreferrer">
+        github.com/jenieruth09
+      </a>
+    </p>
+
+    <p>
+      <strong>LinkedIn:</strong>
+      <a href="https://www.linkedin.com/in/jenieruth-g-694a79329"
+         target="_blank" rel="noopener noreferrer">
+        linkedin.com/in/jenieruth-g-694a79329
+      </a>
+    </p>
+
+    <a href="mailto:jenieruth09@gmail.com" class="btn">
+      Send Me an Email
+    </a>
+
+    <a href="https://github.com/jenieruth09"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn btn-outline">
+      Visit GitHub
+    </a>
   </div>
 </section>
 
+<!-- FOOTER -->
+
 <footer>
-  <p>© 2026 Jenie Ruth | All Rights Reserved</p>
+  <p>© 2026 Jenie Ruth. All Rights Reserved.</p>
+  <p>Designed with passion and dedication.</p>
 </footer>
 
 </body>
